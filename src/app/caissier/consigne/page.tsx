@@ -14,7 +14,7 @@ type Row = {
   description: string;
   quantity: number;
   status: string;
-  created_at: string;
+  createdAt: string;
 };
 
 export default function ConsignePage() {
@@ -33,9 +33,9 @@ export default function ConsignePage() {
     const sb = createClient();
     const { data } = await sb
       .from("consignment_entries")
-      .select("id,client_id,description,quantity,status,created_at")
+      .select("id,client_id,description,quantity,status,createdAt")
       .eq("organization_id", profile.organization_id)
-      .order("created_at", { ascending: false });
+      .order("createdAt", { ascending: false });
     setRows((data ?? []) as Row[]);
   }, [profile?.organization_id]);
 

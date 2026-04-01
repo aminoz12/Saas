@@ -12,7 +12,7 @@ type Row = {
   id: string;
   reference: string;
   received: boolean;
-  received_at: string | null;
+  receivedAt: string | null;
 };
 
 export default function ReceptionCommandesPage() {
@@ -29,9 +29,9 @@ export default function ReceptionCommandesPage() {
     const sb = createClient();
     const { data } = await sb
       .from("supplier_receptions")
-      .select("id,reference,received,received_at")
+      .select("id,reference,received,receivedAt")
       .eq("organization_id", profile.organization_id)
-      .order("created_at", { ascending: false });
+      .order("createdAt", { ascending: false });
     setRows((data ?? []) as Row[]);
   }, [profile?.organization_id]);
 
@@ -51,8 +51,8 @@ export default function ReceptionCommandesPage() {
         organization_id: profile.organization_id,
         reference: ref.trim(),
         received,
-        received_at: received ? new Date().toISOString() : null,
-        updated_at: new Date().toISOString(),
+        receivedAt: received ? new Date().toISOString() : null,
+        updatedAt: new Date().toISOString(),
       },
       { onConflict: "organization_id,reference" },
     );
@@ -126,8 +126,8 @@ export default function ReceptionCommandesPage() {
                     {r.received ? "Reçu" : "En attente"}
                   </td>
                   <td className="py-2 text-zinc-500">
-                    {r.received_at
-                      ? new Date(r.received_at).toLocaleString()
+                    {r.receivedAt
+                      ? new Date(r.receivedAt).toLocaleString()
                       : "—"}
                   </td>
                 </tr>

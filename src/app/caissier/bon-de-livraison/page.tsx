@@ -43,7 +43,7 @@ export default function BonDeLivraisonPage() {
         statut_livreur: "LIVRÉ",
         bl: true,
         date_bl: today,
-        updated_at: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
       })
       .eq("id", orderId.trim())
       .eq("organization_id", profile.organization_id);
@@ -57,7 +57,7 @@ export default function BonDeLivraisonPage() {
       .from("delivery_tasks")
       .update({
         workflow_status: "DELIVERED",
-        updated_at: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
       })
       .eq("order_id", orderId.trim())
       .eq("organization_id", profile.organization_id);

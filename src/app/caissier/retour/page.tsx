@@ -12,7 +12,7 @@ type Row = {
   id: string;
   order_id: string | null;
   reason: string;
-  created_at: string;
+  createdAt: string;
 };
 
 export default function RetourPage() {
@@ -30,9 +30,9 @@ export default function RetourPage() {
     const sb = createClient();
     const { data } = await sb
       .from("sales_returns")
-      .select("id,order_id,reason,created_at")
+      .select("id,order_id,reason,createdAt")
       .eq("organization_id", profile.organization_id)
-      .order("created_at", { ascending: false });
+      .order("createdAt", { ascending: false });
     setRows((data ?? []) as Row[]);
   }, [profile?.organization_id]);
 
@@ -122,7 +122,7 @@ export default function RetourPage() {
                   </td>
                   <td className="py-2 pr-4">{r.reason}</td>
                   <td className="py-2 text-zinc-500">
-                    {new Date(r.created_at).toLocaleString()}
+                    {new Date(r.createdAt).toLocaleString()}
                   </td>
                 </tr>
               ))}

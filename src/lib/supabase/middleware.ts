@@ -6,7 +6,11 @@ import { getSupabaseAnonKey, getSupabaseUrl } from "./env";
 
 export async function updateSession(
   request: NextRequest,
-): Promise<{ response: NextResponse; user: User | null }> {
+): Promise<{
+  response: NextResponse;
+  user: User | null;
+  profileRole: string | null;
+}> {
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(getSupabaseUrl(), getSupabaseAnonKey(),
@@ -34,5 +38,20 @@ export async function updateSession(
     data: { user },
   } = await supabase.auth.getUser();
 
-  return { response: supabaseResponse, user };
+  let profileRole: string | null = null;
+
+  if (user) {
+    const { data } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (data && typeof data.role === "string") {
+      profileRole = data.role;
+      console.log("profileRole", profileRole)
+    }
+  }
+
+  return { response: supabaseResponse, user, profileRole };
 }

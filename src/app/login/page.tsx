@@ -3,14 +3,25 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/providers/AuthProvider";
+import type { UserRole } from "@/lib/types/api";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Card, CardDescription, CardTitle } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Label } from "@/components/ui/Label";
 
+function getAllowedRoute(role: UserRole | null | undefined) {
+  if (role === "ADMIN") {
+    return "/admin";
+  }
+  if (role === "CAISSIER") {
+    return "/caissier";
+  }
+  return null;
+}
+
 export default function LoginPage() {
-  const { login, ready, user } = useAuth();
+  const { login, logout, profile, ready, user } = useAuth();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,26 +29,38 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (ready && user) {
-      router.replace("/caissier");
+    if (!ready || !user) {
+      return;
     }
-  }, [ready, user, router]);
+
+    const route = getAllowedRoute(profile?.role);
+    if (route) {
+      router.replace(route);
+      return;
+    }
+
+    if (profile) {
+      setError("Accès refusé: cette interface est réservée aux rôles CAISSIER et ADMIN.");
+      void logout();
+    }
+  }, [ready, user, profile, router, logout]);
 
   const onSubmit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
       setLoading(true);
       setError(null);
+
       try {
+        console.log("login", email, password);
         await login(email, password);
-        router.replace("/caissier");
       } catch (err) {
         setError(err instanceof Error ? err.message : "Connexion impossible");
       } finally {
         setLoading(false);
       }
     },
-    [email, password, login, router],
+    [email, password, login],
   );
 
   if (!ready) {

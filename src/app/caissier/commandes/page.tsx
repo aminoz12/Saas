@@ -33,7 +33,7 @@ type OrderRow = {
   bl?: boolean | null;
   date_bl?: string | null;
   vendeur_id: string;
-  created_at: string | null;
+  createdAt: string | null;
 };
 
 type EditOrderDraft = {
@@ -92,7 +92,7 @@ export default function CommandesPage() {
   const [edit, setEdit] = useState<EditOrderDraft | null>(null);
 
   function orderDate(o: OrderRow) {
-    return o.created_at ?? o.date_commande;
+    return o.createdAt ?? o.date_commande;
   }
 
   const loadOrders = useCallback(async () => {
@@ -106,15 +106,15 @@ export default function CommandesPage() {
     const { data: dataWithCreatedAt, error: fetchErr } = await sb
       .from("orders")
       .select(
-        `${baseSelect},created_at`,
+        `${baseSelect},createdAt`,
       )
       .eq("organization_id", profile.organization_id)
-      .order("created_at", { ascending: false });
+      .order("createdAt", { ascending: false });
 
     let data = dataWithCreatedAt;
     if (fetchErr) {
-      // Legacy schema fallback: some existing DBs do not have orders.created_at.
-      if (fetchErr.message.includes("orders.created_at does not exist")) {
+      // Legacy schema fallback: some existing DBs do not have orders.createdAt.
+      if (fetchErr.message.includes("orders.createdAt does not exist")) {
         const { data: dataFallback, error: fallbackErr } = await sb
           .from("orders")
           .select(baseSelect)
@@ -125,7 +125,7 @@ export default function CommandesPage() {
           setLoading(false);
           return;
         }
-        data = (dataFallback ?? []).map((o) => ({ ...o, created_at: null }));
+        data = (dataFallback ?? []).map((o) => ({ ...o,createdAt: null }));
       } else {
         setError(fetchErr.message);
         setLoading(false);
@@ -321,7 +321,7 @@ export default function CommandesPage() {
   function stripMissingColumnFromError(message: string): string | null {
     // Examples:
     // - Could not find the 'updated_at' column of 'orders' in the schema cache
-    // - column orders.created_at does not exist
+    // - column orders.createdAt does not exist
     const m1 = message.match(/Could not find the '([^']+)' column of 'orders'/i);
     if (m1?.[1]) return m1[1];
     const m2 = message.match(/column\\s+orders\\.([a-zA-Z0-9_]+)\\s+does not exist/i);
@@ -991,4 +991,3 @@ export default function CommandesPage() {
     </div>
   );
 }
-

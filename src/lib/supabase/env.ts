@@ -13,10 +13,10 @@ export function getSupabaseUrl(): string {
 }
 
 export function getSupabaseAnonKey(): string {
-  const key = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "").trim();
+  const key = (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY ?? "").trim();
   if (!key) {
     throw new Error(
-      "NEXT_PUBLIC_SUPABASE_ANON_KEY manquant dans apps/web/.env.local. Redémarrez npm run dev après modification.",
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY manquant dans apps/web/.env.local. Redémarrez npm run dev après modification.",
     );
   }
   return key;

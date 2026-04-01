@@ -13,7 +13,7 @@ type Row = {
   client_id: string;
   amount: string;
   order_id: string | null;
-  created_at: string;
+  createdAt: string;
 };
 
 export default function AvoirPage() {
@@ -32,9 +32,9 @@ export default function AvoirPage() {
     const sb = createClient();
     const { data } = await sb
       .from("credit_notes")
-      .select("id,client_id,amount,order_id,created_at")
+      .select("id,client_id,amount,order_id,createdAt")
       .eq("organization_id", profile.organization_id)
-      .order("created_at", { ascending: false });
+      .order("createdAt", { ascending: false });
     setRows((data ?? []) as Row[]);
   }, [profile?.organization_id]);
 
@@ -141,7 +141,7 @@ export default function AvoirPage() {
                   <td className="py-2 pr-4 font-mono text-xs">{r.client_id}</td>
                   <td className="py-2 pr-4 font-mono">{r.amount}</td>
                   <td className="py-2 text-zinc-500">
-                    {new Date(r.created_at).toLocaleString()}
+                    {new Date(r.createdAt).toLocaleString()}
                   </td>
                 </tr>
               ))}
